@@ -3,6 +3,8 @@ import {database,runtime} from '@/db';
 import {resolveItems} from '@/lib/order-domain.mjs';
 import {json,parseJson,currentOrder,hash,token,setCookie,apiError,rateLimit} from '@/lib/server';
 // Anonymous selection only. Never collect contact fields or mutate a checkout/request.
+// GET returns only the saved sets (never contact details), so a browser that lost its storage can restore the bag.
+export async function GET(req:Request){try{const cart=await currentOrder(req,'taksh_cart');const draft=cart?.status==='cart'?null:await currentOrder(req);const row=cart?.status==='cart'?cart:draft?.status==='draft'?draft:null;return json({items:row?(JSON.parse(row.items) as {slug:string;quantity:number}[]).map(({slug,quantity})=>({slug,quantity})):[]})}catch(e){return apiError(e)}}
 export async function POST(req:Request){try{
  const body=await parseJson(req);const items=Array.isArray(body.items)&&body.items.length===0?[]:resolveItems(body.items);
  const row=await currentOrder(req,'taksh_cart');const now=new Date().toISOString();

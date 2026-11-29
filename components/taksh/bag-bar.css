@@ -1,0 +1,11 @@
+/* Slim "in your bag" bar: the way to checkout stays one tap away after Add to bag. */
+.bag-bar{position:fixed;z-index:39;left:50%;bottom:16px;translate:-50%;width:min(720px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:8px 8px 8px 28px;background:var(--cream);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 20px var(--line);animation:fadeIn .2s}
+.bag-bar-count{display:flex;align-items:center;gap:16px;min-height:44px}
+.bag-bar-count strong{font-size:16px}
+.bag-bar-count span{font-size:15px;color:var(--muted)}
+.bag-bar .button{min-height:44px;padding:10px 26px;font-size:14px}
+.bag-dialog-actions{display:grid;gap:10px}.bag-dialog-actions .button{width:100%}.bag-dialog:focus{outline:none}
+.bag-dialog-link{display:block;width:max-content;margin:2px auto -6px;padding:10px 12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+body:has(.bag-bar) .floating-whatsapp{bottom:96px}
+@media(max-width:760px){.bag-bar{left:0;right:0;bottom:0;translate:none;width:auto;border-radius:0;border-width:1px 0 0;box-shadow:none;padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px))}.bag-bar-count{flex-direction:column;align-items:flex-start;gap:0}.bag-bar-count strong{font-size:14px}.bag-bar-count span{font-size:13px}.bag-bar .button{padding:10px 22px}body:has(.bag-bar) main{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){.bag-bar{animation:none}}

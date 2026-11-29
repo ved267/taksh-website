@@ -126,7 +126,7 @@ function PartGuide(){
 
 export function ChandrayaanDetail({p}:{p:Product}){
  const [qty,setQty]=useState(1);
- const buyRef=useRef<HTMLButtonElement>(null);const contactRef=useRef<HTMLDivElement>(null);const {add,ready}=useStore();
+ const buyRef=useRef<HTMLButtonElement>(null);const contactRef=useRef<HTMLDivElement>(null);const {add,ready,count}=useStore();
  useEffect(()=>{track('ViewContent',{content_ids:[p.setNumber],content_name:p.name,value:p.price})},[p]);
  const {sticky,headerHeight}=useStickyPurchase(buyRef,contactRef);
  return <div className="ch3-page" style={{'--ch3-header-height':`${headerHeight}px`} as CSSProperties}>
@@ -143,6 +143,6 @@ export function ChandrayaanDetail({p}:{p:Product}){
   <PartGuide/>
   <section className="ch3-moon" aria-label="Inspired by the mission"><picture><source media="(max-width:640px)" srcSet={imageSrcSet('/chandrayaan/ad-moon-portrait.webp')} sizes="100vw"/><img src={asset('ad-moon-banner')} srcSet={imageSrcSet('/chandrayaan/ad-moon-banner.webp')} sizes="100vw" width={1672} height={941} alt="The brick lander and rover in an imagined lunar scene." loading="lazy" decoding="async"/></picture><div className="ch3-moon-copy"><span>23 August 2023 · 6:04 pm</span><h2>A landing<br/>worth remembering.</h2><p>A build that keeps the story close.</p></div></section>
   <section className="wrap ch3-section ch3-story" id="ch-story" aria-labelledby="ch3-timeline-title"><h2 id="ch3-timeline-title">From Earth to the Moon.</h2><ol className="ch3-timeline">{timeline.map((item,i)=><li key={item.date} className={i===2?'ch3-touchdown':undefined}><span className="ch3-timeline-node" aria-hidden="true"/><span className="ch3-date">{item.date}</span><div><h3>{item.event}</h3></div></li>)}</ol><p className="ch3-tribute">An independent tribute to the mission. Not made by, affiliated with or endorsed by ISRO.</p></section>
-  {sticky&&<div className="ch3-sticky"><div><strong>Chandrayaan-3</strong><span>{productMoney(p)}</span></div><button className="button primary" onClick={()=>ready&&add(p,qty)}>Add to bag</button></div>}
+  {sticky&&!count&&<div className="ch3-sticky"><div><strong>Chandrayaan-3</strong><span>{productMoney(p)}</span></div><button className="button primary" onClick={()=>ready&&add(p,qty)}>Add to bag</button></div>}
  </div>;
 }
