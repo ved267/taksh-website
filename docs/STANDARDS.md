@@ -63,6 +63,8 @@ One page that keeps taksh.store consistent. Every rule here is either checked by
 | Checkout | `begin_checkout` | `InitiateCheckout` | When the draft is saved |
 | Go to payment | `pay_tapped` | `AddPaymentInfo` | On the tap |
 | Request saved | `generate_lead` | `Lead` (no value) | After it is saved |
+| WhatsApp tap | `whatsapp_tap` (place, set, arrival source) | `Contact` | On the tap; Clarity event `whatsapp_tap` |
+| Added-to-bag pop-up | `bag_popup` (outcome: checkout, whatsapp, view_bag, closed) | — | Once per pop-up; Clarity event `bag_popup_<outcome>` |
 
 - **Rules:** no names, contact details or order references in events or URLs, and item names come from the catalogue. Scripts load after idle and never on staging, previews, `/admin` or automated browsers. Delivery is proven in GA Realtime and Meta Events Manager, not by unit tests.
 
