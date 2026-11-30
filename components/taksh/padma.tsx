@@ -71,7 +71,7 @@ export function PadmaDetail({p}:{p:Product}){
  return <div className="rm-page pd-page" style={{'--rm-header-height':`${headerHeight}px`} as CSSProperties}>
   <div className="wrap rm-opening"><nav className="breadcrumb" aria-label="Breadcrumb"><SiteLink href="/">Home</SiteLink><span>/</span><span>Padma</span></nav>
    <div className="rm-product-layout"><SetGallery photos={gallery} name="Padma"/>
-    <div className="pd-buy-column"><SetBuyBox p={p} qty={qty} setQty={setQty} buyRef={buyRef} contactRef={contactRef} ready={ready} onAdd={()=>add(p,qty)}/><p className="pd-preview-note">Images are design previews; sizes are estimates.</p></div>
+    <figure className="pd-second-photo"><SetPhoto image={gallery[1].image} alt={gallery[1].alt} sizes="(max-width: 960px) 100vw, 1px"/></figure><div className="pd-buy-column"><SetBuyBox p={p} qty={qty} setQty={setQty} buyRef={buyRef} contactRef={contactRef} ready={ready} onAdd={()=>add(p,qty)}/><p className="pd-preview-note">Images are design previews; sizes are estimates.</p></div>
    </div>
   </div>
   <ThreeDays/>
