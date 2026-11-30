@@ -39,3 +39,8 @@
 @media(max-width:760px){.pd-day-tabs button{padding:0 8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.pd-days,.pd-day-tabs button{transition:none}}
 @media(max-width:760px){.pd-page.rm-page .rm-gallery-stage{height:auto;aspect-ratio:1/1}}
+
+/* Owner, 29 Nov 2026: on phones Padma shows its first two photos and the price before Add to bag. */
+.pd-second-photo{display:none}
+@media(max-width:960px){.pd-page .pd-second-photo{display:block;grid-column:1/-1;grid-row:3;margin:12px 0 0}.pd-page .pd-second-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}.pd-page .rm-facts{grid-row:4}.pd-page .rm-pricing,.pd-page .rm-order .quantity-row{grid-row:5}.pd-page .rm-order>.button{grid-row:6}.pd-page .rm-description{grid-row:7}.pd-page .rm-contact{grid-row:8}.pd-page .buyer-details{grid-row:9}}
+@media(max-width:760px){.pd-page .pd-second-photo{width:calc(100% + 40px);margin:12px -20px 0}}
