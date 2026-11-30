@@ -13,7 +13,7 @@ import {track,initialiseTracking,trackRoutePageView,arrivalSource} from '@/lib/t
 import {ProductImage} from './visuals';
 import {syncCart,flushCart} from '@/lib/cart-sync';
 import {bagSnapshot,subscribeBag,writeBag} from '@/lib/bag-storage';
-import {normaliseBag,addBagItem} from '@/lib/bag-domain.mjs';
+import {normaliseBag,addBagItem,bagToParam,bagFromParam} from '@/lib/bag-domain.mjs';
 type BrowserTool={name:string;description:string;inputSchema:Record<string,unknown>;annotations:{readOnlyHint:boolean};execute:((input:{slug:string;quantity:number})=>unknown)|(()=>unknown)};
 declare global {interface Window {__takshReleaseVisualTap?:()=>void} interface Document {modelContext?:{registerTool:(tool:BrowserTool,options:{signal:AbortSignal})=>unknown}}}
 type Store={items:CartItem[];ready:boolean;add:(p:Product,qty?:number,silent?:boolean)=>void;update:(slug:string,qty:number)=>void;clear:()=>void;count:number;total:number};
@@ -30,6 +30,8 @@ export function StoreProvider({children}:{children:React.ReactNode}){const raw=u
  const update=(slug:string,qty:number)=>{if(!Number.isInteger(qty))return;const prior=readItems().find(i=>i.slug===slug)?.quantity||0;if(qty<prior)track('RemoveFromCart',{items:[{slug,quantity:prior-Math.max(0,qty)}]});const next=normaliseBag(qty<=0?readItems().filter(i=>i.slug!==slug):readItems().map(i=>i.slug===slug?{...i,quantity:Math.min(3,qty)}:i));commit(next);syncCart(next)};
  useEffect(()=>{const flush=()=>{if(document.visibilityState==='hidden')flushCart()};window.addEventListener('online',flushCart);document.addEventListener('visibilitychange',flush);return()=>{window.removeEventListener('online',flushCart);document.removeEventListener('visibilitychange',flush)}},[]);
  useEffect(()=>{if(ready&&items.length)syncCart(items)},[ready,items]);
+ // On the bag and checkout pages the address carries the bag; a reopened page with nothing saved rebuilds it from there.
+ useEffect(()=>{if(!ready||!/^\/(?:bag|checkout)$/.test(pathname))return;try{const u=new URL(location.href);const fromUrl=bagFromParam(u.searchParams.get('sets'));if(bagSnapshot()===null&&fromUrl.length){commit(fromUrl as CartItem[]);return}const want=bagToParam(items);if(want)u.searchParams.set('sets',want);else u.searchParams.delete('sets');if(u.href!==location.href)history.replaceState(history.state,'',u.href)}catch{}},[ready,pathname,items,commit]);
  // Instagram's browser can reopen the site with its storage wiped. If this browser never saved a bag but the
  // server still holds one for its cookie, bring it back once.
  useEffect(()=>{if(!ready||bagSnapshot()!==null||!/(?:^|; )taksh_bag=1/.test(document.cookie))return;requestJson('/api/cart',{},6000).then(({response,data})=>{const saved=normaliseBag((data as {items?:unknown})?.items||[]) as CartItem[];if(response.ok&&saved.length&&bagSnapshot()===null)commit(saved)}).catch(()=>{})},[ready,commit]);
