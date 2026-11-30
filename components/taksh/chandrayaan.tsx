@@ -11,7 +11,6 @@ import {useEffect,useRef,useState,type CSSProperties,type ReactNode,type Pointer
 import {ArrowLeft,ArrowRight,X} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {Stepper} from './stepper';
-import {SetStrip} from './set-strip';
 import {ContactLink} from './shell';
 import {useStore} from './store';
 import {productMoney,pieceLabel,boxLine,type Product} from '@/lib/shop';
@@ -138,7 +137,7 @@ export function ChandrayaanDetail({p}:{p:Product}){
     <div className="ch3-description"><p className="rm-in-box">{boxLine}</p></div>
     <div className="ch3-pricing"><div className="price-block"><span className="price-tag">{productMoney(p)}</span><small>MRP inclusive of all taxes</small></div></div>
     <StockNotice/><div className="ch3-order"><div className="quantity-row"><span>Quantity</span><Stepper value={qty} onChange={setQty}/></div><button ref={buyRef} className="button primary full" onClick={()=>ready&&add(p,qty)}>Add to bag</button></div>
-    <BuyerDetails p={p}/><div ref={contactRef} className="ch3-contact"><ContactLink><WhatsAppIcon/>Ask about this set on WhatsApp</ContactLink></div><SetStrip p={p}/>
+    <BuyerDetails p={p}/><div ref={contactRef} className="ch3-contact"><ContactLink><WhatsAppIcon/>Ask about this set on WhatsApp</ContactLink></div>
    </section></div>
   </div>
   <PartGuide/>
