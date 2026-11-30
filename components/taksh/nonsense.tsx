@@ -5,7 +5,6 @@ import {ChandrayaanGallery} from './chandrayaan';
 import {BuyerDetails} from './buyer-details';
 import {SetPhoto} from './set-gallery';
 import {Stepper} from './stepper';
-import {SetStrip} from './set-strip';
 import {ContactLink} from './shell';
 import {SiteLink} from './site-link';
 import {useStore} from './store';
@@ -38,7 +37,7 @@ export function NonsenseDetail({p}:{p:Product}){
      <div className="ch3-description"><p className="nonsense-intro" lang="hi-Latn">{p.description}</p><p style={{marginTop:12}}>For the shelf, not for wearing.</p><p className="rm-in-box" style={{marginTop:12}}>{boxLine}</p></div>
      <div className="ch3-pricing"><div className="price-block"><span className="price-tag">{productMoney(p)}</span><small>MRP inclusive of all taxes</small></div></div>
      <StockNotice/><div className="ch3-order"><div className="quantity-row"><span>Quantity</span><Stepper value={qty} onChange={setQty}/></div><button ref={buyRef} className="button primary full" onClick={()=>ready&&add(p,qty)}>Add to bag</button></div>
-     <BuyerDetails p={p}/><div ref={contactRef} className="ch3-contact"><ContactLink><WhatsAppIcon/>Ask about this set on WhatsApp</ContactLink></div><SetStrip p={p}/>
+     <BuyerDetails p={p}/><div ref={contactRef} className="ch3-contact"><ContactLink><WhatsAppIcon/>Ask about this set on WhatsApp</ContactLink></div>
     </div>
    </div>
   </section>
