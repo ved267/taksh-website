@@ -43,7 +43,7 @@ function BuildExplorer(){
    <button className="gc-explorer-photo" aria-label={`View larger: ${scene.label}`} onClick={e=>openGallery(e.currentTarget,true)}><SetPhoto key={scene.id} image={scene.image} alt={scene.alt} resolvedSrc={resolvedSrc} sizes="(max-width: 760px) 100vw, 760px" eager/></button>
    <div className="gc-build-feedback" data-visible={status!=='ready'}><GalleryStatus status={status}/></div>
   </div>
-  <div className="gc-explorer-tools"><button onClick={()=>select(0)} aria-pressed={index===0} aria-busy={pending===0}>See all five</button><button onClick={e=>openGallery(e.currentTarget)}>View all photos <span aria-hidden="true">↗</span></button></div>
+  <div className="gc-explorer-tools">{index!==0&&<button onClick={()=>select(0)} aria-busy={pending===0}>See all five</button>}<button onClick={e=>openGallery(e.currentTarget)}>View all photos <span aria-hidden="true">↗</span></button></div>
   <div className="gc-choice-heading"><h2>Build. Imagine. Create.</h2><p>Five builds in one set. Then your own.</p></div>
   <div className="gc-build-choices" ref={rail} role="group" aria-label="Choose a build" onKeyDown={e=>{
    const current=buttons.current.indexOf(document.activeElement as HTMLButtonElement);if(current<0)return;
