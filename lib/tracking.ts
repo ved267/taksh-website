@@ -37,11 +37,11 @@ function instance() {
         const clarity=document.createElement('script');clarity.async=true;clarity.src=`https://www.clarity.ms/tag/${brand.clarity}`;document.head.appendChild(clarity);
       });
     },
-    send:(name:string,data:Record<string,unknown>,meta?:{eventId?:string}) => {const p=currentPage();window.gtag?.('set',{page_location:p.url,page_title:p.title});window.gtag?.('event',name,{...data,page_location:p.url,page_title:p.title});const px=pixelPayload(name,data);if(px)window.fbq?.('track',px.event,px.params,...(meta?.eventId?[{eventID:meta.eventId}]:[]))}
+    send:(name:string,data:Record<string,unknown>,meta?:{eventId?:string}) => {const p=currentPage();window.gtag?.('set',{page_location:p.url,page_title:p.title});window.gtag?.('event',name,{...data,page_location:p.url,page_title:p.title});if(name==='whatsapp_tap'||name==='bag_popup'){window.clarity?.('event',name==='bag_popup'?'bag_popup_'+String(data.outcome):name)}const px=pixelPayload(name,data);if(px)window.fbq?.('track',px.event,px.params,...(meta?.eventId?[{eventID:meta.eventId}]:[]))}
   });
   return tracker;
 }
-export function track(name:'ViewContent'|'AddToCart'|'InitiateCheckout'|'Lead'|'PayTap'|'ViewCart'|'RemoveFromCart'|'RequestFailure',data:Record<string,unknown>={}) {
+export function track(name:'ViewContent'|'AddToCart'|'InitiateCheckout'|'Lead'|'PayTap'|'ViewCart'|'RemoveFromCart'|'RequestFailure'|'WhatsAppTap'|'BagPopup',data:Record<string,unknown>={}) {
   const t = instance();if (!t) return;const p=currentPage();t.page(p.url,p.title);t.event(name,data);
 }
 function disableInternal(){tracker?.consent(false);window.gtag?.('consent','update',{analytics_storage:'denied'});(window as unknown as Record<string,unknown>)[`ga-disable-${brand.ga}`]=true;}
@@ -63,3 +63,6 @@ export function setAnalyticsConsent(allow:boolean) {
   window.dispatchEvent(new Event('taksh-analytics-updated'));
   return saved;
 }
+
+// Where the visitor arrived from (utm_source), saved on arrival by the store.
+export function arrivalSource(){try{return String(JSON.parse(sessionStorage.getItem('taksh-arrival')||'{}').utmSource||'')}catch{return ''}}
